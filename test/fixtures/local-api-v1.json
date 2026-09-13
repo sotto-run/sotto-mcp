@@ -1,0 +1,40 @@
+{
+  "discovery": { "apiVersion": 1, "port": 54321 },
+  "status": {
+    "apiVersion": 1,
+    "appVersion": "0.1.0",
+    "capabilities": {
+      "listUserDictionary": true,
+      "upsertUserDictionary": true,
+      "previewCorrection": true
+    },
+    "dictionary": { "count": 2, "limit": 20 }
+  },
+  "list": {
+    "entries": [
+      { "source": "そっと", "replacement": "Sotto" },
+      { "source": "こーど", "replacement": "Code" }
+    ],
+    "revision": "mock-session:1",
+    "nextCursor": null
+  },
+  "upsertRequest": {
+    "expectedRevision": "mock-session:1",
+    "entries": [{ "source": "えむしーぴー", "replacement": "MCP" }]
+  },
+  "upsert": {
+    "entries": [{ "source": "えむしーぴー", "replacement": "MCP" }],
+    "revision": "mock-session:2"
+  },
+  "previewRequest": {
+    "text": "そっとを使う",
+    "bundleId": "com.example.Editor"
+  },
+  "preview": { "text": "Sottoを使う", "revision": "mock-session:1" },
+  "error": {
+    "error": {
+      "code": "revision_conflict",
+      "message": "辞書が変更されています。最新の辞書を取得してください。"
+    }
+  }
+}
