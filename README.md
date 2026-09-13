@@ -68,6 +68,14 @@ npm pack --dry-run
 
 モックは Sotto の代役であり、Keychain・ライセンス判定・辞書の永続保存・UI との競合制御・実 L1 パイプラインの正しさは検証しません。これらと実アプリ接続は Sotto 側の実装後に検証が必要です。
 
+Sotto の開発用 fixture がある場合は、実際の Swift HTTP サーバーと辞書保存・L1 パイプラインを使う追加の結合テストを実行できます。Sotto 側で `zsh scripts/local-api.test.sh` を実行してから、その生成物を指定します。
+
+```sh
+SOTTO_TEST_FIXTURE=/absolute/path/to/sotto/.build/local-api-app-test/local-api-app-test npm run test:sotto
+```
+
+このテストは `npm test` と public CI には含めません。マイク、個人の Keychain、通常のアプリ起動は fixture に差し替えています。
+
 公式 SDK は `@modelcontextprotocol/server` / `client` 2.0.0 に固定しています。実装は [公式 SDK v2 ドキュメント](https://ts.sdk.modelcontextprotocol.io/v2/) とインストール済みの型定義に基づきます。
 
 ## 配布
